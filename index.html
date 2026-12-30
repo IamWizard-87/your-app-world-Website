@@ -5,392 +5,126 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Your App World — Kleine Apps von Stefan Hölting</title>
 <meta name="description" content="Your App World ist die Heimat kleiner, nützlicher Apps von Stefan Hölting — von der Sammlungsverwaltung bis zur Krisenvorsorge.">
-<meta name="theme-color" content="#E8E7DC">
+<meta name="theme-color" content="#071B36">
 <link rel="canonical" href="https://your-app-world.de/">
 
 <!-- Favicon als Data-URI: keine zusätzliche Datei, keine externe Anfrage. -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231C2118'/%3E%3Ccircle cx='11' cy='11' r='3' fill='%23E8E7DC'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='212 207 600 600'%3E%3Crect x='212' y='207' width='600' height='600' rx='132' fill='%23071B36'/%3E%3Cg fill='none' stroke='%23F5F5F2' stroke-width='56' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M274 439 340 512 404 439M340 512V575M402 575 466 439H484L548 575M424 541H526M552 439 605 575 649 447 694 575 749 439'/%3E%3C/g%3E%3C/svg%3E">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Your App World — Kleine Apps von Stefan Hölting">
 <meta property="og:description" content="Kleine, sorgfältig gebaute Apps für den Alltag.">
 <meta property="og:url" content="https://your-app-world.de/">
+<meta property="og:image" content="https://your-app-world.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="de_DE">
 
 <style>
   /*
-    Schriften bewusst aus dem System statt von Google Fonts:
-    Ein Einbinden von fonts.googleapis.com überträgt die IP-Adresse jedes
-    Besuchers an Google in die USA. Das ist ohne Einwilligung datenschutzrechtlich
-    angreifbar (vgl. LG München I, Urteil vom 20.01.2022 – 3 O 17493/20) und war
-    Anlass zahlreicher Abmahnungen. Diese Seite lädt daher keinerlei externe
-    Ressourcen.
+    Keine externen Ressourcen: Schriften kommen aus dem System, Bilder aus dem
+    eigenen Ordner. Grund und Quellen stehen in der Datenschutzerklärung unten.
   */
   :root {
-    --paper: #E8E7DC;
-    --paper-raised: #F2F1E7;
-    --ink: #1C2118;
-    --ink-soft: #4B5245;
-    --line: #C7C6B6;
-    --blue: #3E6E86;
-    --gold: #8A6318;   /* abgedunkelt: weißer Text darauf erreicht jetzt AA-Kontrast */
-    --green: #3F6B4F;
-    --rust: #A8462F;
-    --slate: #2F5F66;  /* Anomaly: das Cyan der App, auf Weiß kontraststark abgedunkelt */
-    --crimson: #8E2436; /* Zahlenritter: Karmesin des Titelwimpels */
-    --blush: #BA3F5F;  /* Fotowecker: das Rosa des App-Icons, auf Weiß abgedunkelt bis 5,3:1 */
-    --indigo: #3B4E8C; /* Wochenwerk: das Blau der Personenpalette, auf Weiß abgedunkelt */
-    --display: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-    --body: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
-    --radius: 3px;
+    --navy: #071B36;
+    --navy-raised: #12294A;
+    --paper: #F5F5F2;
+    --white: #FFFFFF;
+    --ink: #071B36;
+    --ink-soft: #46546A;
+    --line: #D5D9DC;
+    --link: #1D55A5;
+    --display: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    * { animation: none !important; transition: none !important; }
+    * { transition: none !important; }
   }
+  body { background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); overflow-wrap: break-word; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid #7FB0F5; outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3, h4 { font-family: var(--display); line-height: 1.2; text-wrap: balance; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
 
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--body);
-    font-size: 18px;
-    line-height: 1.6;
-    /* Lange E-Mail-Adressen und URLs sollen umbrechen statt die Seite
-       auf schmalen Geräten seitlich überlaufen zu lassen. */
-    overflow-wrap: break-word;
-  }
+  .skip { position: absolute; left: 8px; top: -60px; background: var(--white); color: var(--ink); padding: 10px 16px; border-radius: 8px; z-index: 100; }
+  .skip:focus { top: 8px; }
 
-  a { color: inherit; overflow-wrap: anywhere; }
+  header { position: sticky; top: 0; z-index: 50; background: var(--navy); color: var(--paper); box-shadow: 0 1px 0 var(--navy); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; font: 700 18px/1 var(--display); }
+  .brand svg { width: 40px; height: 41px; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; }
+  nav a { color: #C6D0DE; text-decoration: none; padding: 6px 0; }
+  nav a:hover { color: var(--white); text-decoration: underline; }
 
-  .wrap {
-    max-width: 980px;
-    margin: 0 auto;
-    padding: 0 28px;
-  }
+  .hero { background: var(--navy); color: var(--paper); }
+  .hero .wrap { padding-top: 60px; padding-bottom: 72px; }
+  .hero h1 { font-size: clamp(38px, 5.4vw, 58px); line-height: 1.06; letter-spacing: -0.015em; font-weight: 800; }
+  .hero p { color: #C6D0DE; font-size: 18px; margin-top: 22px; max-width: 32em; }
+  /* Beliebig viele Apps: am Rechner eine Reihe, am Handy vier je Zeile */
+  .tiles { display: flex; gap: 22px; list-style: none; margin-top: 48px; }
+  .tiles li { flex: 1 1 0; max-width: 128px; }
+  .tiles a, .tiles img { display: block; width: 100%; }
+  .tiles img { height: auto; border-radius: 22.5%; transition: transform .18s ease; }
+  .tiles a:hover img { transform: translateY(-4px); }
+  .tiles a:focus-visible { border-radius: 22.5%; }
 
-  /* Sprungmarke für Tastaturnutzer */
-  .skip {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    background: var(--ink);
-    color: var(--paper);
-    padding: 10px 16px;
-    font-family: var(--display);
-    font-size: 13px;
-    z-index: 100;
-  }
-  .skip:focus {
-    width: auto;
-    height: auto;
-    clip-path: none;
-    left: 8px;
-    top: 8px;
-  }
+  .section { scroll-margin-top: 84px; padding-top: 64px; padding-bottom: 64px; }
+  .section h2 { font-size: 30px; letter-spacing: -0.01em; }
 
-  /* ---- Header ---- */
-  header {
-    position: sticky;
-    top: 0;
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
-    z-index: 50;
-  }
+  .apps { list-style: none; margin-top: 20px; }
+  .apps li { display: grid; grid-template-columns: 84px 1fr auto; gap: 6px 26px; align-items: center; padding: 26px 0; border-top: 1px solid var(--line); scroll-margin-top: 84px; }
+  .apps li:first-child { border-top: 0; }
+  .apps img { width: 84px; height: 84px; border-radius: 19px; }
+  .apps h3 { font-size: 21px; }
+  .apps h3 a { color: inherit; text-decoration: none; }
+  .apps h3 a:hover { text-decoration: underline; }
+  .apps p { color: var(--ink-soft); max-width: 36em; margin-top: 3px; }
+  .apps .links { font-size: 15px; display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 8px; }
+  .store { background: var(--navy); color: var(--paper); text-decoration: none; font: 600 15px/1 var(--display); padding: 14px 20px; border-radius: 999px; white-space: nowrap; }
+  .store:hover { background: #1D3A63; }
 
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 0;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
+  .band { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .legal { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px 48px; }
+  .legal > h2 { font-size: 24px; }
+  .legal h3 { font-size: 18px; margin: 30px 0 8px; }
+  .legal h4 { font-size: 16px; margin: 26px 0 6px; }
+  .legal .text > :first-child { margin-top: 0; }
+  .legal address { font-style: normal; }
+  .legal p, .legal ul, .legal address { color: var(--ink-soft); margin-bottom: 10px; max-width: 42em; }
+  .legal ul { list-style: none; }
+  .legal li { padding: 9px 0; border-top: 1px solid var(--line); }
+  .legal strong { color: var(--ink); }
+  .legal .stand { font-size: 15px; margin-top: 26px; }
 
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 15px;
-    letter-spacing: 0.02em;
-    text-decoration: none;
-    color: var(--ink);
-  }
+  footer { background: var(--navy); color: #C6D0DE; font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 28px; padding-bottom: 36px; }
+  footer a { color: inherit; }
 
-  .brand-tag {
-    width: 22px;
-    height: 22px;
-    border: 2px solid var(--ink);
-    border-radius: 4px;
-    position: relative;
-    flex-shrink: 0;
+  @media (max-width: 860px) {
+    .legal { grid-template-columns: 1fr; }
   }
-  .brand-tag::after {
-    content: "";
-    position: absolute;
-    top: 4px;
-    left: 4px;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--ink);
-  }
-
-  nav {
-    display: flex;
-    gap: 22px;
-    font-family: var(--display);
-    font-size: 13px;
-    flex-wrap: wrap;
-  }
-
-  nav a {
-    text-decoration: none;
-    color: var(--ink-soft);
-    border-bottom: 2px solid transparent;
-    padding-bottom: 3px;
-    transition: border-color 0.15s ease, color 0.15s ease;
-  }
-  nav a:hover, nav a:focus-visible { color: var(--ink); border-color: var(--gold); }
-  nav a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-
-  /* ---- Hero ---- */
-  .hero {
-    padding: 76px 0 64px;
-  }
-
-  .eyebrow {
-    font-family: var(--display);
-    font-size: 12.5px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    margin-bottom: 22px;
-    display: inline-block;
-    border-bottom: 1px dashed var(--line);
-    padding-bottom: 8px;
-  }
-
-  .hero-tag {
-    position: relative;
-    display: inline-block;
-    background: var(--paper-raised);
-    border: 2px solid var(--ink);
-    border-radius: var(--radius);
-    padding: 30px 40px 30px 56px;
-    transform: rotate(-1.1deg);
-    max-width: 720px;
-  }
-
-  .hero-tag::before {
-    content: "";
-    position: absolute;
-    top: 28px;
-    left: 20px;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: var(--paper);
-    border: 2px solid var(--ink);
-  }
-
-  .hero-tag h1 {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(28px, 5vw, 44px);
-    line-height: 1.1;
-    letter-spacing: -0.01em;
-  }
-
-  .hero p {
-    font-family: var(--body);
-    font-size: 19px;
-    color: var(--ink-soft);
-    max-width: 560px;
-    margin-top: 30px;
-  }
-
-  /* ---- Sections ---- */
-  .section {
-    padding: 56px 0;
-    border-top: 1px solid var(--line);
-    /* Sonst verschwindet die Überschrift beim Ankersprung unter dem klebenden Kopf. */
-    scroll-margin-top: 84px;
-  }
-
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 34px;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .section-head h2 {
-    font-family: var(--display);
-    font-size: 22px;
-    letter-spacing: -0.01em;
-  }
-
-  .section-head .count {
-    font-family: var(--display);
-    font-size: 13px;
-    color: var(--ink-soft);
-  }
-
-  /* ---- App grid ---- */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-  }
-
   @media (max-width: 640px) {
-    .grid { grid-template-columns: 1fr; }
-  }
-
-  .card {
-    position: relative;
-    background: var(--paper-raised);
-    border: 1.5px solid var(--ink);
-    border-radius: var(--radius);
-    padding: 24px 22px 22px;
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
-  }
-  .card:nth-child(odd) { transform: rotate(-0.6deg); }
-  .card:nth-child(even) { transform: rotate(0.6deg); }
-  .card:hover { transform: translateY(-3px) rotate(0deg); box-shadow: 0 10px 22px -12px rgba(28,33,24,0.35); }
-
-  .card::before {
-    content: "";
-    position: absolute;
-    top: 18px;
-    right: 18px;
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: var(--paper);
-    border: 2px solid var(--card-color, var(--ink));
-  }
-
-  .card-tab {
-    display: inline-block;
-    font-family: var(--display);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #fff;
-    background: var(--card-color, var(--ink-soft));
-    padding: 4px 9px;
-    border-radius: 2px;
-    margin-bottom: 14px;
-  }
-
-  .card h3 {
-    font-family: var(--display);
-    font-size: 19px;
-    margin-bottom: 10px;
-    padding-right: 20px;
-  }
-
-  .card p {
-    color: var(--ink-soft);
-    font-size: 16px;
-  }
-
-  .card-links {
-    margin-top: 14px;
-    font-family: var(--display);
-    font-size: 12.5px;
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
-  .card-links a { color: var(--ink-soft); }
-  .card-links a:hover { color: var(--ink); }
-
-  /* Noch nicht eingetragener App-Store-Link. Fällt bewusst auf, damit er
-     vor der Veröffentlichung nicht übersehen wird. */
-  .placeholder {
-    background: rgba(240, 173, 78, 0.16);
-    border-radius: 5px;
-    padding: 0 0.25rem;
-    color: var(--ink-soft);
-  }
-
-  .card--schneekugel { --card-color: var(--blue); }
-  .card--yugioh { --card-color: var(--gold); }
-  .card--ruecklage { --card-color: var(--green); }
-  .card--notvorrat { --card-color: var(--rust); }
-  .card--anomaly { --card-color: var(--slate); }
-  .card--zahlenritter { --card-color: var(--crimson); }
-  .card--fotowecker { --card-color: var(--blush); }
-  .card--wochenwerk { --card-color: var(--indigo); }
-
-  /* ---- Legal / text sections ---- */
-  .legal h2 { margin-bottom: 20px; font-family: var(--display); font-size: 22px; }
-  .legal address {
-    font-style: normal;
-    font-family: var(--body);
-    font-size: 17px;
-    line-height: 1.7;
-    margin-bottom: 24px;
-  }
-  .legal h3 {
-    font-family: var(--display);
-    font-size: 15px;
-    margin: 30px 0 10px;
-    letter-spacing: 0.02em;
-  }
-  .legal h4 {
-    font-family: var(--display);
-    font-size: 14px;
-    margin: 26px 0 8px;
-    letter-spacing: 0.02em;
-  }
-  .legal p { color: var(--ink-soft); font-size: 16.5px; margin-bottom: 10px; }
-  .legal ul { color: var(--ink-soft); font-size: 16.5px; margin: 0 0 10px 1.2em; }
-  .legal li { margin-bottom: 5px; }
-  .legal p:last-child { margin-bottom: 0; }
-  .legal .stand { font-family: var(--display); font-size: 12.5px; margin-top: 26px; }
-
-  /* ---- Footer ---- */
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 26px 0 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  footer p {
-    font-family: var(--display);
-    font-size: 12.5px;
-    color: var(--ink-soft);
+    .wrap { padding-left: 20px; padding-right: 20px; }
+    .hero .wrap { padding-top: 40px; padding-bottom: 52px; }
+    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 36px; }
+    .section { padding-top: 44px; padding-bottom: 44px; scroll-margin-top: 110px; }
+    .apps li { grid-template-columns: 64px 1fr; gap: 4px 18px; align-items: start; scroll-margin-top: 110px; }
+    .apps img { width: 64px; height: 64px; border-radius: 14.5px; }
+    .store { grid-column: 2; justify-self: start; margin-top: 10px; }
   }
 </style>
 </head>
 <body>
-
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="yaw" viewBox="191 177 640 658"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="201" y="187" width="620" height="638" rx="150" stroke-width="20"/><path stroke-width="48" d="M274 439 340 512 404 439M340 512V575M402 575 466 439H484L548 575M424 541H526M552 439 605 575 649 447 694 575 749 439"/></g></symbol></svg>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 
 <header>
   <div class="wrap header-inner">
-    <a href="#top" class="brand">
-      <span class="brand-tag" aria-hidden="true"></span>
-      Your App World
-    </a>
+    <a href="#top" class="brand"><svg aria-hidden="true"><use href="#yaw"/></svg>Your App World</a>
     <nav aria-label="Hauptnavigation">
       <a href="#apps">Apps</a>
       <a href="#support">Support</a>
@@ -403,103 +137,95 @@
 <main id="top">
   <span id="main"></span>
 
-  <section class="hero wrap">
-    <span class="eyebrow">Ein Portfolio kleiner Apps</span>
-    <div class="hero-tag">
-      <h1>Your App World</h1>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Kleine Apps für den Alltag</h1>
+      <p>Sorgfältig gebaut, von der Sammlung im Regal bis zum Vorrat im Keller. Entwickelt und betreut von Stefan Hölting.</p>
+      <ul class="tiles">
+        <li><a href="#anomaly"><img src="icons/anomaly.png" alt="Anomaly" width="256" height="256"></a></li>
+        <li><a href="#fotowecker"><img src="icons/fotowecker.png" alt="Fotowecker" width="256" height="256"></a></li>
+        <li><a href="#mytcgcollection"><img src="icons/mytcgcollection.png" alt="My TCG Collection" width="256" height="256"></a></li>
+        <li><a href="#notvorrat"><img src="icons/notvorrat.png" alt="Notvorrat" width="256" height="256"></a></li>
+        <li><a href="#ruecklagenplaner"><img src="icons/ruecklagenplaner.png" alt="Rücklagenplaner" width="256" height="256"></a></li>
+        <li><a href="#schneekugel"><img src="icons/schneekugel.png" alt="Schneekugel" width="256" height="256"></a></li>
+        <li><a href="#wochenwerk"><img src="icons/wochenwerk.png" alt="Wochenwerk" width="256" height="256"></a></li>
+      </ul>
     </div>
-    <p>Kleine, sorgfältig gebaute Apps für den Alltag — von der Sammlung im Regal bis zum Vorrat im Keller. Entwickelt und betreut von Stefan Hölting.</p>
   </section>
 
   <section class="section wrap" id="apps">
-    <div class="section-head">
-      <h2>Apps</h2>
-      <span class="count">7 Apps</span>
-    </div>
-    <div class="grid">
-
-      <article class="card card--ruecklage">
-        <h3>Rücklagenplaner</h3>
-        <p>Zeigt, was vom Kontostand nach allen geplanten Ausgaben frei verfügbar bleibt — Rückstellungen statt kostenpflichtiger Unterkonten.</p>
-        <p class="card-links">
-          <a href="/ruecklagenplaner/">Übersicht</a>
-          <a href="/ruecklagenplaner/datenschutz.html">Datenschutz</a>
-          <a href="/ruecklagenplaner/support.html">Support</a>
-          <a href="https://apps.apple.com/de/app/id6807319381" data-appstore="ruecklagenplaner">App Store</a>
-        </p>
-      </article>
-
-      <article class="card card--anomaly">
-        <h3>Anomaly</h3>
-        <p>Deduktionsrätsel auf einer Forschungsstation im Orbit — Protokolle auswerten, Widersprüche ausschließen, nie raten. Vollständig offline.</p>
-        <p class="card-links">
-          <a href="/anomaly/">Übersicht</a>
-          <a href="/anomaly/datenschutz.html">Datenschutz</a>
-          <a href="/anomaly/support.html">Support</a>
-          <a href="https://apps.apple.com/de/app/id6810098472" data-appstore="anomaly">App Store</a>
-        </p>
-      </article>
-
-      <article class="card card--notvorrat">
-        <h3>Notvorrat</h3>
-        <p>Vorräte für den Krisenfall verwalten, Haltbarkeit im Blick behalten, gezielt auffüllen.</p>
-        <p class="card-links">
-          <a href="/notvorrat/">Übersicht</a>
-          <a href="/notvorrat/datenschutz.html">Datenschutz</a>
-          <a href="/notvorrat/support.html">Support</a>
-          <a href="https://apps.apple.com/de/app/id6814802246" data-appstore="notvorrat">App Store</a>
-        </p>
-      </article>
-
-      <article class="card card--yugioh">
-        <h3>My TCG Collection</h3>
-        <p>Sammlung und Deckbau für Yugioh — über 14.000 Karten, Fortschritt je Set auf Deutsch und Englisch, alles offline auf dem Gerät.</p>
-        <p class="card-links">
-          <a href="/mytcgcollection/">Übersicht</a>
-          <a href="/mytcgcollection/datenschutz.html">Datenschutz</a>
-          <a href="/mytcgcollection/support.html">Support</a>
-          <a href="https://apps.apple.com/de/app/id6818641099" data-appstore="mytcgcollection">App Store</a>
-        </p>
-      </article>
-
-      <article class="card card--fotowecker">
-        <h3>Fotowecker</h3>
-        <p>Hebt Fotos für später auf und meldet sich am Stichtag mit Vorschaubild — Garantiebeleg, Zählerstand, das Foto vom ersten Schultag.</p>
-        <p class="card-links">
-          <a href="/fotowecker/">Übersicht</a>
-          <a href="/fotowecker/datenschutz.html">Datenschutz</a>
-          <a href="/fotowecker/support.html">Support</a>
-          <a href="https://apps.apple.com/de/app/id6822273077" data-appstore="fotowecker">App Store</a>
-        </p>
-      </article>
-
-      <article class="card card--schneekugel">
-        <h3>Schneekugel</h3>
-        <p>Setzt die Gesichter von bis zu vier Fotos auf gezeichnete Figuren in einer Schneekugel — 18 Motive, vier Jahreszeiten, Freistellung direkt auf dem Gerät.</p>
-        <p class="card-links">
-          <a href="/schneekugel/">Übersicht</a>
-          <a href="/schneekugel/datenschutz.html">Datenschutz</a>
-          <a href="/schneekugel/support.html">Support</a>
-          <a href="https://apps.apple.com/de/app/id6825962414" data-appstore="schneekugel">App Store</a>
-        </p>
-      </article>
-
-      <article class="card card--wochenwerk">
-        <h3>Wochenwerk</h3>
-        <p>Geteilter Familienkalender, in dem jede Person ihre eigene Farbe hat — mit Stundenplan für die Kinder, ohne Konto und ohne eigenen Server.</p>
-        <p class="card-links">
-          <a href="/wochenwerk/">Übersicht</a>
-          <a href="/wochenwerk/datenschutz.html">Datenschutz</a>
-          <a href="/wochenwerk/support.html">Support</a>
-          <a href="https://apps.apple.com/de/app/id6828773376" data-appstore="wochenwerk">App Store</a>
-        </p>
-      </article>
-
-    </div>
+    <h2>Alle Apps</h2>
+    <ul class="apps">
+      <li id="anomaly">
+        <img src="icons/anomaly.png" alt="" width="84" height="84">
+        <div>
+          <h3><a href="/anomaly/">Anomaly</a></h3>
+          <p>Deduktionsrätsel auf einer Forschungsstation im Orbit — Protokolle auswerten, Widersprüche ausschließen, nie raten. Vollständig offline.</p>
+          <p class="links"><a href="/anomaly/">Übersicht</a> <a href="/anomaly/support.html">Support</a> <a href="/anomaly/datenschutz.html">Datenschutz</a></p>
+        </div>
+        <a class="store" href="https://apps.apple.com/de/app/id6810098472" data-appstore="anomaly" aria-label="Anomaly im App Store">Im App Store</a>
+      </li>
+      <li id="fotowecker">
+        <img src="icons/fotowecker.png" alt="" width="84" height="84">
+        <div>
+          <h3><a href="/fotowecker/">Fotowecker</a></h3>
+          <p>Hebt Fotos für später auf und meldet sich am Stichtag mit Vorschaubild — Garantiebeleg, Zählerstand, das Foto vom ersten Schultag.</p>
+          <p class="links"><a href="/fotowecker/">Übersicht</a> <a href="/fotowecker/support.html">Support</a> <a href="/fotowecker/datenschutz.html">Datenschutz</a></p>
+        </div>
+        <a class="store" href="https://apps.apple.com/de/app/id6822273077" data-appstore="fotowecker" aria-label="Fotowecker im App Store">Im App Store</a>
+      </li>
+      <li id="mytcgcollection">
+        <img src="icons/mytcgcollection.png" alt="" width="84" height="84">
+        <div>
+          <h3><a href="/mytcgcollection/">My TCG Collection</a></h3>
+          <p>Sammlung und Deckbau für Yugioh — über 14.000 Karten, Fortschritt je Set auf Deutsch und Englisch, alles offline auf dem Gerät.</p>
+          <p class="links"><a href="/mytcgcollection/">Übersicht</a> <a href="/mytcgcollection/support.html">Support</a> <a href="/mytcgcollection/datenschutz.html">Datenschutz</a></p>
+        </div>
+        <a class="store" href="https://apps.apple.com/de/app/id6818641099" data-appstore="mytcgcollection" aria-label="My TCG Collection im App Store">Im App Store</a>
+      </li>
+      <li id="notvorrat">
+        <img src="icons/notvorrat.png" alt="" width="84" height="84">
+        <div>
+          <h3><a href="/notvorrat/">Notvorrat</a></h3>
+          <p>Vorräte für den Krisenfall verwalten, Haltbarkeit im Blick behalten, gezielt auffüllen.</p>
+          <p class="links"><a href="/notvorrat/">Übersicht</a> <a href="/notvorrat/support.html">Support</a> <a href="/notvorrat/datenschutz.html">Datenschutz</a></p>
+        </div>
+        <a class="store" href="https://apps.apple.com/de/app/id6814802246" data-appstore="notvorrat" aria-label="Notvorrat im App Store">Im App Store</a>
+      </li>
+      <li id="ruecklagenplaner">
+        <img src="icons/ruecklagenplaner.png" alt="" width="84" height="84">
+        <div>
+          <h3><a href="/ruecklagenplaner/">Rücklagenplaner</a></h3>
+          <p>Zeigt, was vom Kontostand nach allen geplanten Ausgaben frei verfügbar bleibt — Rückstellungen statt kostenpflichtiger Unterkonten.</p>
+          <p class="links"><a href="/ruecklagenplaner/">Übersicht</a> <a href="/ruecklagenplaner/support.html">Support</a> <a href="/ruecklagenplaner/datenschutz.html">Datenschutz</a></p>
+        </div>
+        <a class="store" href="https://apps.apple.com/de/app/id6807319381" data-appstore="ruecklagenplaner" aria-label="Rücklagenplaner im App Store">Im App Store</a>
+      </li>
+      <li id="schneekugel">
+        <img src="icons/schneekugel.png" alt="" width="84" height="84">
+        <div>
+          <h3><a href="/schneekugel/">Schneekugel</a></h3>
+          <p>Setzt die Gesichter von bis zu vier Fotos auf gezeichnete Figuren in einer Schneekugel — 18 Motive, vier Jahreszeiten, Freistellung direkt auf dem Gerät.</p>
+          <p class="links"><a href="/schneekugel/">Übersicht</a> <a href="/schneekugel/support.html">Support</a> <a href="/schneekugel/datenschutz.html">Datenschutz</a></p>
+        </div>
+        <a class="store" href="https://apps.apple.com/de/app/id6825962414" data-appstore="schneekugel" aria-label="Schneekugel im App Store">Im App Store</a>
+      </li>
+      <li id="wochenwerk">
+        <img src="icons/wochenwerk.png" alt="" width="84" height="84">
+        <div>
+          <h3><a href="/wochenwerk/">Wochenwerk</a></h3>
+          <p>Geteilter Familienkalender, in dem jede Person ihre eigene Farbe hat — mit Stundenplan für die Kinder, ohne Konto und ohne eigenen Server.</p>
+          <p class="links"><a href="/wochenwerk/">Übersicht</a> <a href="/wochenwerk/support.html">Support</a> <a href="/wochenwerk/datenschutz.html">Datenschutz</a></p>
+        </div>
+        <a class="store" href="https://apps.apple.com/de/app/id6828773376" data-appstore="wochenwerk" aria-label="Wochenwerk im App Store">Im App Store</a>
+      </li>
+    </ul>
   </section>
 
-  <section class="section legal wrap" id="support">
+  <section class="band">
+  <div class="section legal wrap" id="support">
     <h2>Support</h2>
+    <div class="text">
     <p>Fragen, Fehlermeldungen und Wünsche gehen direkt an eine Person, nicht an ein Ticketsystem. Antwort in der Regel innerhalb weniger Werktage.</p>
 
     <h4>Allgemein</h4>
@@ -507,20 +233,23 @@
 
     <h4>Direkt zur jeweiligen App</h4>
     <ul>
-      <li>Rücklagenplaner: <a href="mailto:support-ruecklagenplaner@your-app-world.de">support-ruecklagenplaner@your-app-world.de</a> — <a href="/ruecklagenplaner/support.html">Hilfe &amp; häufige Fragen</a></li>
-      <li>Notvorrat: <a href="mailto:support-notvorrat@your-app-world.de">support-notvorrat@your-app-world.de</a> — <a href="/notvorrat/support.html">Hilfe &amp; häufige Fragen</a></li>
       <li>Anomaly: <a href="mailto:support-anomaly@your-app-world.de">support-anomaly@your-app-world.de</a> — <a href="/anomaly/support.html">Hilfe &amp; häufige Fragen</a></li>
-      <li>My TCG Collection: <a href="mailto:support-mytcgcollection@your-app-world.de">support-mytcgcollection@your-app-world.de</a> — <a href="/mytcgcollection/support.html">Hilfe &amp; häufige Fragen</a></li>
       <li>Fotowecker: <a href="mailto:support-fotowecker@your-app-world.de">support-fotowecker@your-app-world.de</a> — <a href="/fotowecker/support.html">Hilfe &amp; häufige Fragen</a></li>
+      <li>My TCG Collection: <a href="mailto:support-mytcgcollection@your-app-world.de">support-mytcgcollection@your-app-world.de</a> — <a href="/mytcgcollection/support.html">Hilfe &amp; häufige Fragen</a></li>
+      <li>Notvorrat: <a href="mailto:support-notvorrat@your-app-world.de">support-notvorrat@your-app-world.de</a> — <a href="/notvorrat/support.html">Hilfe &amp; häufige Fragen</a></li>
+      <li>Rücklagenplaner: <a href="mailto:support-ruecklagenplaner@your-app-world.de">support-ruecklagenplaner@your-app-world.de</a> — <a href="/ruecklagenplaner/support.html">Hilfe &amp; häufige Fragen</a></li>
       <li>Schneekugel: <a href="mailto:support-schneekugel@your-app-world.de">support-schneekugel@your-app-world.de</a> — <a href="/schneekugel/support.html">Hilfe &amp; häufige Fragen</a></li>
       <li>Wochenwerk: <a href="mailto:support-wochenwerk@your-app-world.de">support-wochenwerk@your-app-world.de</a> — <a href="/wochenwerk/support.html">Hilfe &amp; häufige Fragen</a></li>
     </ul>
 
     <p>Für eine schnelle Antwort hilft: Name der App, deren Versionsnummer, iOS-Version und Gerätemodell.</p>
+    </div>
+  </div>
   </section>
 
   <section class="section legal wrap" id="impressum">
     <h2>Impressum</h2>
+    <div class="text">
     <p style="font-size: 15px;">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
 
     <address>
@@ -548,10 +277,13 @@
 
     <h4>Haftung für Inhalte und Links</h4>
     <p>Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Für Inhalte externer Links sind deren Betreiber verantwortlich; zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar.</p>
+    </div>
   </section>
 
-  <section class="section legal wrap" id="datenschutz">
+  <section class="band">
+  <div class="section legal wrap" id="datenschutz">
     <h2>Datenschutzerklärung</h2>
+    <div class="text">
     <p>Diese Erklärung gilt für den Besuch dieser Website. Wie die einzelnen Apps mit Daten umgehen, steht in der jeweils eigenen Datenschutzerklärung der App; sie ist oben im Abschnitt <a href="#apps">Apps</a> bei jeder App verlinkt.</p>
 
     <h3>Verantwortlicher</h3>
@@ -586,13 +318,17 @@
     <p>Wir passen diese Erklärung an, wenn Änderungen an der Website oder der Rechtslage das erfordern.</p>
 
     <p class="stand">Stand: 29. August 2026</p>
+    </div>
+  </div>
   </section>
 
 </main>
 
-<footer class="wrap">
-  <p>© 2026 Stefan Hölting — Your App World</p>
-  <p><a href="mailto:support@your-app-world.de">support@your-app-world.de</a></p>
+<footer>
+  <div class="wrap">
+    <p>© 2026 Stefan Hölting — Your App World</p>
+    <p><a href="mailto:support@your-app-world.de">support@your-app-world.de</a></p>
+  </div>
 </footer>
 
 </body>
