@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impressum — Your App World</title>
+<meta name="description" content="Impressum und Anbieterkennzeichnung nach § 5 DDG für Your App World, die Apps von Stefan Hölting.">
+<meta name="theme-color" content="#071B36">
+<link rel="canonical" href="https://your-app-world.de/impressum.html">
+
+<!-- Favicon als Data-URI: keine zusätzliche Datei, keine externe Anfrage. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='212 207 600 600'%3E%3Crect x='212' y='207' width='600' height='600' rx='132' fill='%23071B36'/%3E%3Cg fill='none' stroke='%23F5F5F2' stroke-width='56' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M274 439 340 512 404 439M340 512V575M402 575 466 439H484L548 575M424 541H526M552 439 605 575 649 447 694 575 749 439'/%3E%3C/g%3E%3C/svg%3E">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Impressum — Your App World">
+<meta property="og:description" content="Anbieterkennzeichnung nach § 5 DDG.">
+<meta property="og:url" content="https://your-app-world.de/impressum.html">
+<meta property="og:image" content="https://your-app-world.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+
+<style>
+  /*
+    Keine externen Ressourcen: Schriften kommen aus dem System, Bilder aus dem
+    eigenen Ordner. Grund und Quellen stehen in der Datenschutzerklärung unten.
+  */
+  :root {
+    --navy: #071B36;
+    --navy-raised: #12294A;
+    --paper: #F5F5F2;
+    --white: #FFFFFF;
+    --ink: #071B36;
+    --ink-soft: #46546A;
+    --line: #D5D9DC;
+    --link: #1D55A5;
+    --display: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+  body { background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); overflow-wrap: break-word; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid #7FB0F5; outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3, h4 { font-family: var(--display); line-height: 1.2; text-wrap: balance; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+
+  .skip { position: absolute; left: 8px; top: -60px; background: var(--white); color: var(--ink); padding: 10px 16px; border-radius: 8px; z-index: 100; }
+  .skip:focus { top: 8px; }
+
+  header { position: sticky; top: 0; z-index: 50; background: var(--navy); color: var(--paper); box-shadow: 0 1px 0 var(--navy); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; font: 700 18px/1 var(--display); }
+  .brand svg { width: 40px; height: 41px; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; }
+  nav a { color: #C6D0DE; text-decoration: none; padding: 6px 0; }
+  nav a:hover { color: var(--white); text-decoration: underline; }
+
+  .hero { background: var(--navy); color: var(--paper); }
+  .hero .wrap { padding-top: 60px; padding-bottom: 72px; }
+  .hero h1 { font-size: clamp(38px, 5.4vw, 58px); line-height: 1.06; letter-spacing: -0.015em; font-weight: 800; }
+  .hero p { color: #C6D0DE; font-size: 18px; margin-top: 22px; max-width: 32em; }
+  /* Beliebig viele Apps: am Rechner eine Reihe, am Handy vier je Zeile */
+  .tiles { display: flex; gap: 22px; list-style: none; margin-top: 48px; }
+  .tiles li { flex: 1 1 0; max-width: 128px; }
+  .tiles a, .tiles img { display: block; width: 100%; }
+  .tiles img { height: auto; border-radius: 22.5%; transition: transform .18s ease; }
+  .tiles a:hover img { transform: translateY(-4px); }
+  .tiles a:focus-visible { border-radius: 22.5%; }
+
+  .section { scroll-margin-top: 84px; padding-top: 64px; padding-bottom: 64px; }
+  .section h2 { font-size: 30px; letter-spacing: -0.01em; }
+
+  .apps { list-style: none; margin-top: 20px; }
+  .apps li { display: grid; grid-template-columns: 84px 1fr auto; gap: 6px 26px; align-items: center; padding: 26px 0; border-top: 1px solid var(--line); scroll-margin-top: 84px; }
+  .apps li:first-child { border-top: 0; }
+  .apps img { width: 84px; height: 84px; border-radius: 19px; }
+  .apps h3 { font-size: 21px; }
+  .apps h3 a { color: inherit; text-decoration: none; }
+  .apps h3 a:hover { text-decoration: underline; }
+  .apps p { color: var(--ink-soft); max-width: 36em; margin-top: 3px; }
+  .apps .links { font-size: 15px; display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 8px; }
+  .store { background: var(--navy); color: var(--paper); text-decoration: none; font: 600 15px/1 var(--display); padding: 14px 20px; border-radius: 999px; white-space: nowrap; }
+  .store:hover { background: #1D3A63; }
+
+  .band { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .legal { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px 48px; }
+  .legal > h2 { font-size: 24px; }
+  .legal h3 { font-size: 18px; margin: 30px 0 8px; }
+  .legal h4 { font-size: 16px; margin: 26px 0 6px; }
+  .legal .text > :first-child { margin-top: 0; }
+  .legal address { font-style: normal; }
+  .legal p, .legal ul, .legal address { color: var(--ink-soft); margin-bottom: 10px; max-width: 42em; }
+  .legal ul { list-style: none; }
+  .legal li { padding: 9px 0; border-top: 1px solid var(--line); }
+  .legal strong { color: var(--ink); }
+  .legal .stand { font-size: 15px; margin-top: 26px; }
+
+  footer { background: var(--navy); color: #C6D0DE; font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 28px; padding-bottom: 36px; }
+  footer a { color: inherit; }
+
+  @media (max-width: 860px) {
+    .legal { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding-left: 20px; padding-right: 20px; }
+    .hero .wrap { padding-top: 40px; padding-bottom: 52px; }
+    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 36px; }
+    .section { padding-top: 44px; padding-bottom: 44px; scroll-margin-top: 110px; }
+    .apps li { grid-template-columns: 64px 1fr; gap: 4px 18px; align-items: start; scroll-margin-top: 110px; }
+    .apps img { width: 64px; height: 64px; border-radius: 14.5px; }
+    .store { grid-column: 2; justify-self: start; margin-top: 10px; }
+  }
+</style>
+<style>
+  /*
+    Nur für diese Seite: Das h1 steht hier anstelle des h2 der Startseite und
+    bekommt dieselbe Größe. Die kurze Seite soll die Fußzeile außerdem unten
+    halten statt sie mitten im Bild enden zu lassen.
+  */
+  .legal > h1 { font-size: 24px; }
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+  main { flex: 1 0 auto; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="yaw" viewBox="191 177 640 658"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="201" y="187" width="620" height="638" rx="150" stroke-width="20"/><path stroke-width="48" d="M274 439 340 512 404 439M340 512V575M402 575 466 439H484L548 575M424 541H526M552 439 605 575 649 447 694 575 749 439"/></g></symbol></svg>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<!--
+  ACHTUNG – DER IMPRESSUM-TEXT STEHT AN ZWEI STELLEN:
+  hier und im Abschnitt id="impressum" der index.html. Diese Seite gibt es, weil
+  Instagram im Profil-Link das # zu %23 umwandelt und /#impressum dadurch auf eine
+  404-Seite führt; /impressum.html kommt ohne # aus. Ändert sich das Impressum,
+  müssen BEIDE Dateien angepasst werden – sonst widersprechen sie sich.
+  Dasselbe gilt für den ersten CSS-Block oben: Er ist eine wörtliche Kopie aus
+  der index.html, damit beide Seiten gleich aussehen.
+-->
+
+<header>
+  <div class="wrap header-inner">
+    <a href="/" class="brand"><svg aria-hidden="true"><use href="#yaw"/></svg>Your App World</a>
+    <nav aria-label="Hauptnavigation">
+      <a href="/#apps">Apps</a>
+      <a href="/#support">Support</a>
+      <a href="/impressum.html" aria-current="page">Impressum</a>
+      <a href="/#datenschutz">Datenschutz</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <span id="main"></span>
+
+  <section class="section legal wrap" id="impressum">
+    <h1>Impressum</h1>
+    <div class="text">
+    <p style="font-size: 15px;">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
+
+    <address>
+      Stefan Hölting<br>
+      c/o Autorenglück #42102<br>
+      Albert-Einstein-Straße 47<br>
+      02977 Hoyerswerda<br>
+      Deutschland
+    </address>
+
+    <h4>Kontakt</h4>
+    <p>E-Mail: <a href="mailto:support@your-app-world.de">support@your-app-world.de</a></p>
+
+    <h4>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h4>
+    <p>Stefan Hölting, Anschrift wie oben.</p>
+
+    <h4>Unternehmensform und Steuerangaben</h4>
+    <p>Einzelunternehmen, kein Eintrag im Handelsregister. Eine Umsatzsteuer-Identifikationsnummer nach § 27 a UStG liegt derzeit nicht vor; die Angabe ist nach § 5 Abs. 1 Nr. 6 DDG nur erforderlich, soweit eine solche Nummer vorhanden ist. Sie wird nach Erteilung ergänzt.</p>
+
+    <h4>Vertrieb der Apps</h4>
+    <p>Der Vertrieb erfolgt ausschließlich über den Apple App Store. Vertragspartner für Kauf und In-App-Käufe ist Apple Distribution International Ltd., Hollyhill Industrial Estate, Hollyhill, Cork, Irland.</p>
+
+    <h4>Verbraucherstreitbeilegung</h4>
+    <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+
+    <h4>Haftung für Inhalte und Links</h4>
+    <p>Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Für Inhalte externer Links sind deren Betreiber verantwortlich; zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Stefan Hölting — Your App World</p>
+    <p><a href="mailto:support@your-app-world.de">support@your-app-world.de</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
