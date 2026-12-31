@@ -34,13 +34,18 @@
 <h2>The short version</h2>
 <p>Schneekugel runs entirely on your device. There is no server operated by the provider, no user account, no registration, no advertising, no tracking and no third-party analytics.</p>
 <p>The provider never has access to your photos or settings.</p>
+<p>From version 1.6 on, the app syncs your settings through your own iCloud if you are signed in there. It syncs photos only if you turn that on yourself.</p>
 <h2>Portrait photos</h2>
-<p>When you choose a photo for a figure, the app processes it directly on your device with Apple's image recognition (Vision) in order to cut out the head. The photo does not leave your device in the process. The cut-out head is stored locally in the app's own folder and stays there until you delete or replace it through the figure selection, or until you uninstall the app. If you switch the place to the drawn figure or clear it, the head stays stored so that you can return to it.</p>
+<p>When you choose a photo for a figure, the app processes it directly on your device with Apple's image recognition (Vision) in order to cut out the head. The photo does not leave your device. The cut-out head is stored locally in the app's own folder and stays there until you delete or replace it through the figure selection, or until you uninstall the app. If you switch the place to the drawn figure or clear it, the head stays stored so that you can return to it. It is kept in your iCloud only if you turn on photo syncing (see "Syncing through iCloud").</p>
 <p>The legal basis is Art. 6 (1) (a) GDPR; you grant access to your photo library in iOS and can withdraw it there at any time.</p>
 <h2>Motion sensors</h2>
 <p>The app uses the motion sensors to notice when the device is shaken, so the snow inside the globe swirls up. This data is evaluated only at the moment of use; it is neither stored nor transmitted.</p>
 <h2>Stored settings</h2>
-<p>The app stores your choice of scene and season, and which of the four figure places are filled, locally in your device's settings (UserDefaults), so that they are still there the next time you start it. This data does not leave your device.</p>
+<p>The app stores your choice of scene and season, which of the four figure places are filled and who wears a hat locally in your device's settings (UserDefaults), so that they are still there the next time you start it.</p>
+<h2>Syncing through iCloud</h2>
+<p>From version 1.6 on, the app also keeps the settings just mentioned in your iCloud. That way they apply on every device with the same Apple Account and come back after a reinstall. In addition there are the time of the last change and a randomly generated number per installation, so that two devices do not overwrite each other. Data is transferred only if you are signed in to iCloud on the device and have not turned iCloud off for Schneekugel. Without iCloud the app works just the same, only separately on each device.</p>
+<p>Photos are excluded from this unless you decide otherwise. If you turn on "Sync photos with iCloud" in the figure selection, the app also keeps the cut-out heads in your iCloud, reduced in size, together with the position of the face in the picture. The switch applies to all devices with your Apple Account; heads chosen there are then synced as well. The original photo is never transferred. If you turn syncing off again, the app removes the heads from your iCloud; they stay on the devices that already have them.</p>
+<p>The data sits in your personal iCloud space at Apple. The provider can neither see nor evaluate it there. The legal basis is Art. 6 (1) (b) GDPR for the settings and your consent under Art. 6 (1) (a) GDPR for the heads. You withdraw it by turning the switch off. You can turn off syncing altogether in the iOS settings under your name, in "iCloud".</p>
 <h2>Shared greetings</h2>
 <p>When you create an image or a video to share, it is produced locally on your device. It is transmitted somewhere only once you actively send it through the iOS share sheet — to the destination you choose yourself at that point.</p>
 <p>If you choose “Save Video” in the share sheet, the app places the video in your photo library. iOS asks for your permission first. That permission covers adding only; it does not let the app read your photo library.</p>
@@ -59,10 +64,10 @@
 <p>Messages are deleted as soon as they are no longer needed, at the latest once statutory retention periods have expired.</p>
 <h2>Recipients and third countries</h2>
 <p>We do not pass on the data you record in the app — we have no access to it. Beyond the cases described above there are no recipients of personal data:</p>
-<ul><li>Apple — for purchase and billing</li><li>Google — operation of the support mailbox</li></ul>
+<ul><li>Apple — for purchase and billing and, if you use iCloud, for storage in your iCloud</li><li>Google — operation of the support mailbox</li></ul>
 <p>With both, processing may also take place in the USA. The transfers are safeguarded by the European Commission's standard contractual clauses; Apple and Google are additionally certified under the EU-US Data Privacy Framework.</p>
 <h2>Storage period and deletion</h2>
-<p>Your data stays stored until you delete it. You remove cut-out portraits through the figure selection in the app. All local data is removed when you delete the app from your device.</p>
+<p>Your data stays stored until you delete it. You remove cut-out portraits through the figure selection in the app. If photo syncing is on, deleting applies to all your devices and to your iCloud. If you delete the app from your device, its own folder with the settings and heads is removed. What the app has stored for syncing is managed by iOS separately, even if you are not signed in to iCloud: the settings and, if photo syncing is on, the reduced-size heads. It can outlast deleting the app and come back after a reinstall. If you do not want that for the heads, delete them in the figure selection first or turn photo syncing off. What is kept in your iCloud remains when you delete the app; you can delete it in the iOS settings under your name, in "iCloud".</p>
 <h2>Your rights</h2>
 <p>You have the rights of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and objection (Art. 21 GDPR). From the app itself we hold no data about you; to that extent we can only confirm that there is nothing to disclose. If you have written to us, these rights concern the correspondence in the support mailbox.</p>
 <p>You also have the right to lodge a complaint about the processing with a data protection supervisory authority (Art. 77 GDPR) — in particular with the authority of your habitual residence, your place of work or the place of the alleged infringement.</p>
@@ -76,7 +81,7 @@ IP address; we do not receive the server logs ourselves. The legal basis is
 Art. 6 (1) (f) GDPR. Details are set out in the privacy policy of the website:
 <a href="https://your-app-world.de/#datenschutz">your-app-world.de</a></p>
 
-<p class="meta">Last updated: 29 December 2026</p>
+<p class="meta">Last updated: 31 December 2026</p>
 </main>
 
 <footer class="site">
