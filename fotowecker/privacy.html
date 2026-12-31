@@ -24,24 +24,28 @@
 <p>Fotowecker runs entirely on your device. There is no user account, no registration, no server operated by the provider, no advertising, no tracking and no third-party analytics. Your photos, reminders and notes stay on your device and – if you use iCloud – in your private iCloud database.</p>
 <p>The provider never has access to this data.</p>
 <h2>What the app processes</h2>
-<p>Fotowecker only processes what you create yourself:</p>
+<p>Fotowecker only processes what you create yourself or accept from another user's file:</p>
 <ul><li>the photos you pick, hand over through the share sheet or take in the app, each as a copy with a thumbnail</li><li>the capture date and pixel dimensions contained in those photos</li><li>for photos from the picker, the identifier of the original in your library. It is a device-internal string with no link to your person and only serves to match a photo to its original later. It does not grant any access to the library.</li><li>the chosen day, the time, an optional note and the surprise flag</li><li>the app's settings, such as the suggested time</li></ul>
 <p>This data is kept in the app's protected storage on your device.</p>
 <h2>Photo library</h2>
-<p>Fotowecker does **not** request read access to your photo library. Picking runs through the iOS photo picker, so the app only receives the images you tap yourself.</p>
+<p>Fotowecker does <strong>not</strong> request read access to your photo library. Picking runs through the iOS photo picker, so the app only receives the images you tap yourself.</p>
 <p>Write access ("add to Photos") is requested only if you deliberately save a photo from a reminder to your library – one at a time while viewing it, or all at once via "Save all photos to your library" in Settings.</p>
 <h2>Camera</h2>
 <p>The camera is used only when you take a photo inside the app. Such a photo is stored in Fotowecker alone and is never added to your photo library by itself; it gets there only if you save it there yourself. The legal basis is Art. 6 (1) (a) GDPR; you grant the permission in iOS and can withdraw it there at any time.</p>
 <h2>Dates on photos</h2>
 <p>When you add a photo to a reminder, the app looks for a future date on it, for example on a warranty card, and suggests it to you. This text recognition runs on your device only. The recognized text is neither stored nor transmitted; the suggested date is used only if you tap it.</p>
 <h2>Notifications</h2>
-<p>Reminders are scheduled locally on your device. There is no push service operated by the provider, no device tokens and no server connection. You are asked for permission only when you create your first reminder. For the notification the app writes the thumbnail to a temporary file so iOS can display it; for a surprise reminder not even that happens.</p>
+<p>Reminders are scheduled locally on your device. There is no push service operated by the provider, no device tokens and no server connection. You are asked for permission only when you create or accept your first reminder. For the notification the app writes the thumbnail to a temporary file so iOS can display it; for a surprise reminder not even that happens.</p>
 <h2>iCloud sync</h2>
-<p>If you are signed in to iCloud and iCloud is enabled for Fotowecker, the app additionally mirrors reminders and photos in your **private** iCloud database (Apple CloudKit) and syncs them with your other devices. The provider cannot technically access this private database.</p>
+<p>If you are signed in to iCloud and iCloud is enabled for Fotowecker, the app additionally mirrors reminders and photos in your <strong>private</strong> iCloud database (Apple CloudKit) and syncs them with your other devices. The provider cannot technically access this private database.</p>
 <p>The service is provided by Apple Inc., One Apple Park Way, Cupertino, CA 95014, USA, and Apple Distribution International Ltd., Cork, Ireland. Apple's privacy policy applies: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></p>
 <p>The legal basis is Art. 6 (1) (b) GDPR – syncing is part of the function you asked for. You can turn it off for this app at any time in the iOS settings under "Apple Account → iCloud"; the app remains fully usable and the data stays on the device.</p>
 <h2>Sharing from other apps</h2>
 <p>If you hand an image to Fotowecker through the share sheet, the app receives only that image. There is no channel back to the sending app.</p>
+<h2>Sending and receiving reminders</h2>
+<p>When you send a reminder or a surprise, the app creates a file on your device. It contains the photos, the note, the day and time, repetition and advance notice, and a random identifier by which Fotowecker recognises a reminder it already has. The photos themselves may contain further details, such as when and where they were taken.</p>
+<p>The file goes only to the app or person you choose in the share sheet. The provider is not involved and receives nothing; the transfer is subject to the terms of the service you use for it. <strong>The file is not encrypted.</strong> Fotowecker keeps a surprise closed for the recipient until its day, but that is no protection for confidential content.</p>
+<p>When you open such a file, the app shows it first and stores the reminder only if you accept it. After that it is an independent copy; later changes or deletions do not reach the other person. The legal basis is Art. 6 (1) (b) GDPR.</p>
 <h2>App Store and in-app purchases</h2>
 <p>Purchase, payment and restoring of "Fotowecker Pro" are handled exclusively by Apple. The provider receives only aggregated, non-personal sales and payout reports from Apple. Payment data is neither collected nor stored by the provider.</p>
 <p>Legal basis: Art. 6 (1) (b) GDPR.</p>
@@ -64,7 +68,7 @@ IP address; we do not receive the server logs ourselves. The legal basis is
 Art. 6 (1) (f) GDPR. Details are set out in the privacy policy of the website:
 <a href="https://your-app-world.de/#datenschutz">your-app-world.de</a></p>
 
-<p class="meta">Last updated: 23 December 2026</p>
+<p class="meta">Last updated: 29 December 2026</p>
 </main>
 <footer class="site">
   <div class="wrap">
